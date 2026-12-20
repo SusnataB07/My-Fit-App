@@ -957,6 +957,95 @@
       color: var(--text-muted);
     }
 
+    .item-row.is-partial .checkbox-ring {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .partial-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.67rem;
+      font-weight: 700;
+    }
+
+    .sub-parts-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sub-part-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: left;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .sub-part-btn.is-checked {
+      border-color: var(--accent-mid);
+      opacity: 0.78;
+    }
+
+    .sub-part-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .sub-check {
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
+      border-radius: 5px;
+      border: 1.6px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sub-part-btn.is-checked .sub-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .sub-part-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sub-part-btn.is-checked .sub-part-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .sub-part-macros {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
     .item-right-actions {
       display: flex;
       align-items: center;
@@ -2525,6 +2614,13 @@
         }
       ];
 
+      const MEAL_PARTS = {"sat-d2": [{"name": "2–3 Boiled Eggs", "kcal": 180, "protein": 15}, {"name": "40g Oats", "kcal": 190, "protein": 8}, {"name": "1 Banana", "kcal": 100, "protein": 1}], "sat-d3": [{"name": "Double Dal", "kcal": 240, "protein": 12}, {"name": "Curd (Dahi)", "kcal": 90, "protein": 4}, {"name": "Sabzi", "kcal": 110, "protein": 2}, {"name": "Rotis / Rice", "kcal": 280, "protein": 2}], "sat-d4": [{"name": "40g Sattu Drink", "kcal": 160, "protein": 9}, {"name": "1 Banana", "kcal": 100, "protein": 1}], "sat-d5": [{"name": "Mess Dinner", "kcal": 650, "protein": 10}, {"name": "50g Boiled Soya Chunks", "kcal": 170, "protein": 24}], "sun-d1": [{"name": "500 ml Water", "kcal": 0, "protein": 0}, {"name": "Black Coffee (Optional)", "kcal": 5, "protein": 0}], "sun-d2": [{"name": "Savory Dalia / Oats Khichdi", "kcal": 320, "protein": 10}, {"name": "2 Boiled Eggs", "kcal": 140, "protein": 12}], "sun-d3": [{"name": "Sunday Special Protein Curry", "kcal": 400, "protein": 20}, {"name": "Rotis / Rice (Smart Carbs)", "kcal": 360, "protein": 4}], "sun-d4": [{"name": "40g Roasted Chana", "kcal": 145, "protein": 8}, {"name": "25g Roasted Peanuts", "kcal": 145, "protein": 6}, {"name": "1 Banana", "kcal": 100, "protein": 1}], "sun-d5": [{"name": "Mess Dinner / Moong Dal-Rice Khichdi", "kcal": 540, "protein": 10}, {"name": "2 Boiled Eggs (Add-on)", "kcal": 140, "protein": 12}], "mon-d1": [{"name": "500 ml Water", "kcal": 0, "protein": 0}, {"name": "1 Small Banana", "kcal": 90, "protein": 1}], "mon-d2": [{"name": "50g Boiled Soya Chunks", "kcal": 170, "protein": 24}, {"name": "1 Banana", "kcal": 100, "protein": 1}, {"name": "Roasted Chana", "kcal": 120, "protein": 5}], "mon-d3": [{"name": "Double Dal", "kcal": 240, "protein": 12}, {"name": "Curd (Dahi)", "kcal": 90, "protein": 4}, {"name": "Sabzi", "kcal": 110, "protein": 2}, {"name": "Rotis / Rice", "kcal": 280, "protein": 2}], "mon-d4": [{"name": "2 Bananas", "kcal": 200, "protein": 2}, {"name": "25g Roasted Peanuts", "kcal": 150, "protein": 6}], "mon-d5": [{"name": "Mess Dinner", "kcal": 600, "protein": 15}, {"name": "2–3 Boiled Eggs", "kcal": 180, "protein": 15}], "tue-d2": [{"name": "50g Warm Oats / Dalia", "kcal": 230, "protein": 9}, {"name": "2 Boiled Eggs", "kcal": 140, "protein": 12}, {"name": "1 Banana", "kcal": 100, "protein": 1}], "tue-d3": [{"name": "Rotis + Rice", "kcal": 390, "protein": 6}, {"name": "Double Dal", "kcal": 280, "protein": 12}, {"name": "Curd (Dahi)", "kcal": 110, "protein": 4}], "tue-d4": [{"name": "40g Sattu Drink", "kcal": 160, "protein": 9}, {"name": "1 Banana", "kcal": 100, "protein": 1}], "tue-d5": [{"name": "Mess Dinner", "kcal": 650, "protein": 10}, {"name": "50g Boiled Soya Chunks", "kcal": 170, "protein": 24}], "wed-d2": [{"name": "2 Boiled Eggs", "kcal": 140, "protein": 12}, {"name": "40g Roasted Chana", "kcal": 170, "protein": 8}, {"name": "1 Banana", "kcal": 100, "protein": 1}], "wed-d3": [{"name": "Double Dal", "kcal": 240, "protein": 12}, {"name": "Curd (Dahi)", "kcal": 90, "protein": 4}, {"name": "Rotis & Rice", "kcal": 350, "protein": 5}, {"name": "Salad", "kcal": 40, "protein": 1}], "wed-d4": [{"name": "40g Sattu Drink", "kcal": 155, "protein": 10}, {"name": "25g Roasted Peanuts", "kcal": 145, "protein": 6}], "wed-d5": [{"name": "Wednesday Protein Mess Special", "kcal": 650, "protein": 24}, {"name": "Curd (Dahi)", "kcal": 90, "protein": 4}], "thu-d1": [{"name": "500 ml Water", "kcal": 0, "protein": 0}, {"name": "Black Coffee (Optional)", "kcal": 5, "protein": 0}], "thu-d2": [{"name": "Oats / Dalia", "kcal": 190, "protein": 6}, {"name": "50g Boiled Soya Chunks", "kcal": 170, "protein": 24}, {"name": "1 Banana", "kcal": 100, "protein": 1}], "thu-d3": [{"name": "Double Dal", "kcal": 250, "protein": 12}, {"name": "Curd (Dahi)", "kcal": 90, "protein": 4}, {"name": "Sabzi", "kcal": 110, "protein": 2}, {"name": "Rotis / Rice", "kcal": 280, "protein": 4}], "thu-d4": [{"name": "1–2 Bananas", "kcal": 160, "protein": 2}, {"name": "25g Roasted Peanuts", "kcal": 150, "protein": 6}], "thu-d5": [{"name": "Mess Dinner", "kcal": 600, "protein": 15}, {"name": "2–3 Boiled Eggs", "kcal": 180, "protein": 15}], "fri-d2": [{"name": "Moong Dal-Rice / Oats", "kcal": 250, "protein": 11}, {"name": "2 Boiled Eggs", "kcal": 140, "protein": 12}, {"name": "1 Banana", "kcal": 100, "protein": 1}], "fri-d3": [{"name": "Double Dal", "kcal": 250, "protein": 12}, {"name": "Curd (Dahi)", "kcal": 90, "protein": 4}, {"name": "Sabzi", "kcal": 110, "protein": 2}, {"name": "Rotis & Rice", "kcal": 280, "protein": 4}], "fri-d4": [{"name": "40g Sattu Drink", "kcal": 155, "protein": 9}, {"name": "30g Roasted Chana", "kcal": 115, "protein": 6}], "fri-d5": [{"name": "Mess Dinner", "kcal": 650, "protein": 10}, {"name": "50g Boiled Soya Chunks", "kcal": 170, "protein": 24}]};
+      DAYS.forEach(function (d) {
+        (d.diet || []).forEach(function (item) {
+          if (MEAL_PARTS[item.id]) item.parts = MEAL_PARTS[item.id];
+        });
+      });
+
       const SECTION_META = [
         { key: 'workout', title: 'Daily Workout' },
         { key: 'diet', title: 'Diet, Induction & Room Snacks' },
@@ -2798,17 +2894,86 @@
         safeWriteJSON(STORAGE_KEYS.completedByDate, state.completedByDate);
       }
 
+      function isPartDone(dateStr, item, idx) {
+        return isItemDone(dateStr, item.id + '__' + idx) || isItemDone(dateStr, item.id);
+      }
+
+      function getItemProgress(dateStr, item) {
+        if (item.parts && item.parts.length) {
+          const total = item.parts.length;
+          let checked = 0;
+          for (let i = 0; i < total; i++) {
+            if (isPartDone(dateStr, item, i)) checked += 1;
+          }
+          return {
+            done: checked === total,
+            partial: checked > 0 && checked < total,
+            checked: checked,
+            total: total,
+            fraction: checked / total
+          };
+        }
+        const d = isItemDone(dateStr, item.id);
+        return { done: d, partial: false, checked: d ? 1 : 0, total: 1, fraction: d ? 1 : 0 };
+      }
+
+      function findItemById(dateStr, itemId) {
+        const all = getAllItemsForDate(dateStr);
+        return all.find(function (it) { return it.id === itemId; }) || null;
+      }
+
+      function setWholeItemDone(dateStr, item, done) {
+        if (item && item.parts && item.parts.length) {
+          setItemDone(dateStr, item.id, false);
+          for (let i = 0; i < item.parts.length; i++) {
+            setItemDone(dateStr, item.id + '__' + i, done);
+          }
+        } else if (item) {
+          setItemDone(dateStr, item.id, done);
+        }
+      }
+
+      function togglePartDone(dateStr, item, partIdx) {
+        if (!item || !item.parts || !item.parts.length) return;
+        if (isItemDone(dateStr, item.id)) {
+          setItemDone(dateStr, item.id, false);
+          for (let i = 0; i < item.parts.length; i++) {
+            setItemDone(dateStr, item.id + '__' + i, true);
+          }
+        }
+        const key = item.id + '__' + partIdx;
+        setItemDone(dateStr, key, !isItemDone(dateStr, key));
+      }
+
       function getDateCompletion(dateStr) {
         const items = getAllItemsForDate(dateStr);
         const total = items.length;
-        const done = items.filter(function (it) { return isItemDone(dateStr, it.id); }).length;
-        return { done: done, total: total, pct: total > 0 ? Math.round((done / total) * 100) : 0 };
+        let done = 0;
+        let weighted = 0;
+        items.forEach(function (it) {
+          const prog = getItemProgress(dateStr, it);
+          if (prog.done) done += 1;
+          weighted += prog.fraction;
+        });
+        return {
+          done: done,
+          total: total,
+          anyDone: weighted > 0,
+          pct: total > 0 ? Math.round((weighted / total) * 100) : 0
+        };
       }
 
       function getDateNutrition(dateStr) {
         let kcal = 0, protein = 0;
         getSectionItems(dateStr, 'diet').forEach(function (it) {
-          if (isItemDone(dateStr, it.id)) {
+          if (it.parts && it.parts.length) {
+            it.parts.forEach(function (part, idx) {
+              if (isPartDone(dateStr, it, idx)) {
+                kcal += Number(part.kcal) || 0;
+                protein += Number(part.protein) || 0;
+              }
+            });
+          } else if (isItemDone(dateStr, it.id)) {
             kcal += Number(it.kcal) || 0;
             protein += Number(it.protein) || 0;
           }
@@ -2826,8 +2991,8 @@
         });
         let streak = 0;
         let cursor = todayDateStr;
-        if (getDateCompletion(cursor).done === 0) cursor = addDays(cursor, -1);
-        while (getDateCompletion(cursor).done > 0 && streak < 3650) {
+        if (!getDateCompletion(cursor).anyDone) cursor = addDays(cursor, -1);
+        while (getDateCompletion(cursor).anyDone && streak < 3650) {
           streak += 1;
           cursor = addDays(cursor, -1);
         }
@@ -2920,7 +3085,7 @@
           const tpl = getTemplateForDate(ds);
           const isActive = ds === state.activeDateStr;
           const isToday = ds === todayDateStr;
-          const hasLog = getDateCompletion(ds).done > 0 || getDateWater(ds) > 0;
+          const hasLog = getDateCompletion(ds).anyDone || getDateWater(ds) > 0;
           const cls = ['day-tab'];
           if (isActive) cls.push('is-active');
           if (isToday) cls.push('is-today');
@@ -2957,8 +3122,13 @@
         dom.progressBarAria.setAttribute('aria-valuenow', String(comp.pct));
 
         const dietItems = getSectionItems(ds, 'diet');
-        const dietDone = dietItems.filter(function (it) { return isItemDone(ds, it.id); }).length;
-        const dietPct = dietItems.length ? Math.round((dietDone / dietItems.length) * 100) : 0;
+        let dietDone = 0, dietWeighted = 0;
+        dietItems.forEach(function (it) {
+          const p = getItemProgress(ds, it);
+          if (p.done) dietDone += 1;
+          dietWeighted += p.fraction;
+        });
+        const dietPct = dietItems.length ? Math.round((dietWeighted / dietItems.length) * 100) : 0;
         dom.dietDayTitle.textContent = formatShortTitleDate(ds);
         dom.dietProgressCount.textContent = dietDone + ' of ' + dietItems.length + ' meals completed';
         dom.dietProgressPct.textContent = dietPct + '%';
@@ -2983,22 +3153,25 @@
       function buildSectionHtml(ds, sec) {
           const rawItems = getSectionItems(ds, sec.key);
           const total = rawItems.length;
-          const doneCount = rawItems.filter(function (it) { return isItemDone(ds, it.id); }).length;
+          const doneCount = rawItems.filter(function (it) { return getItemProgress(ds, it).done; }).length;
           const isCollapsed = Boolean(state.collapsed[sec.key]);
 
           const pending = [], completed = [];
           rawItems.forEach(function (it) {
-            if (isItemDone(ds, it.id)) completed.push(it);
+            if (getItemProgress(ds, it).done) completed.push(it);
             else pending.push(it);
           });
           const ordered = pending.concat(completed);
 
           const rowsHtml = ordered.map(function (item) {
-            const checked = isItemDone(ds, item.id);
+            const prog = getItemProgress(ds, item);
+            const checked = prog.done;
+            const partial = prog.partial;
             const expanded = Boolean(state.expandedItems[item.id]);
             const justToggled = state.justToggledId === item.id;
             const rowCls = ['item-row'];
             if (checked) rowCls.push('is-completed');
+            if (partial) rowCls.push('is-partial');
             if (expanded) rowCls.push('is-expanded');
             if (justToggled) rowCls.push('is-just-toggled');
 
@@ -3006,22 +3179,42 @@
             if (item.meta) metaParts.push(item.meta);
             else if (sec.key === 'diet' && (item.kcal || item.protein)) metaParts.push((item.kcal || 0) + ' kcal \u00b7 ' + (item.protein || 0) + 'g P');
 
-            const hasDetails = Boolean(item.detail || item.cue);
+            const hasParts = Boolean(item.parts && item.parts.length);
+            const hasDetails = Boolean(item.detail || item.cue || hasParts);
+
+            const partsHtml = hasParts
+              ? '<div class="sub-parts-list">' + item.parts.map(function (part, idx) {
+                  const pChecked = isPartDone(ds, item, idx);
+                  const macroLabel = (part.kcal || part.protein)
+                    ? (part.kcal + ' kcal' + (part.protein ? ' \u00b7 ' + part.protein + 'g P' : ''))
+                    : '0 kcal';
+                  return (
+                    '<button type="button" class="sub-part-btn' + (pChecked ? ' is-checked' : '') + '" data-part-item="' + item.id + '" data-part-idx="' + idx + '" aria-pressed="' + (pChecked ? 'true' : 'false') + '">' +
+                      '<span class="sub-part-left">' +
+                        '<span class="sub-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>' +
+                        '<span class="sub-part-name">' + escapeHtml(part.name) + '</span>' +
+                      '</span>' +
+                      '<span class="sub-part-macros">' + escapeHtml(macroLabel) + '</span>' +
+                    '</button>'
+                  );
+                }).join('') + '</div>'
+              : '';
+
+            const ringSvg = partial
+              ? '<svg viewBox="0 0 24 24" style="opacity:1;transform:scale(1);"><line x1="6" y1="12" x2="18" y2="12"/></svg>'
+              : '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
 
             return (
               '<div class="' + rowCls.join(' ') + '">' +
                 '<div class="item-main-row">' +
                   '<button type="button" class="item-check-btn" data-item-id="' + item.id + '" aria-pressed="' + (checked ? 'true' : 'false') + '">' +
-                    '<span class="checkbox-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>' +
+                    '<span class="checkbox-ring" aria-hidden="true">' + ringSvg + '</span>' +
                     '<div class="item-text-col">' +
                       '<div class="item-title">' + escapeHtml(item.title) + '</div>' +
-                      '<div class="item-meta-line">' + escapeHtml(metaParts.filter(Boolean).join(' \u00b7 ')) + '</div>' +
-                      (hasDetails
-                        ? '<div class="item-extra-details">' +
-                            (item.detail ? '<div>' + escapeHtml(item.detail) + '</div>' : '') +
-                            (item.cue ? '<div class="item-cue">' + escapeHtml(item.cue) + '</div>' : '') +
-                          '</div>'
-                        : '') +
+                      '<div class="item-meta-line">' +
+                        escapeHtml(metaParts.filter(Boolean).join(' \u00b7 ')) +
+                        (partial ? '<span class="partial-badge">' + prog.checked + '/' + prog.total + ' eaten</span>' : '') +
+                      '</div>' +
                     '</div>' +
                   '</button>' +
                   '<div class="item-right-actions">' +
@@ -3037,6 +3230,13 @@
                       : '') +
                   '</div>' +
                 '</div>' +
+                (hasDetails
+                  ? '<div class="item-extra-details" style="margin:0 16px 14px 52px;padding-top:8px;">' +
+                      (item.detail ? '<div>' + escapeHtml(item.detail) + '</div>' : '') +
+                      (item.cue ? '<div class="item-cue">' + escapeHtml(item.cue) + '</div>' : '') +
+                      partsHtml +
+                    '</div>'
+                  : '') +
               '</div>'
             );
           }).join('');
@@ -3423,17 +3623,36 @@
           return;
         }
 
+        const partBtn = e.target.closest('[data-part-item]');
+        if (partBtn) {
+          const itemId = partBtn.getAttribute('data-part-item');
+          const partIdx = Number(partBtn.getAttribute('data-part-idx'));
+          const ds = state.activeDateStr;
+          const item = findItemById(ds, itemId);
+          if (!item) return;
+          triggerHaptic(10);
+          togglePartDone(ds, item, partIdx);
+          state.expandedItems[itemId] = true;
+          renderDayTabs();
+          renderSummary();
+          renderSections();
+          return;
+        }
+
         const checkBtn = e.target.closest('[data-item-id]');
         if (checkBtn) {
           const itemId = checkBtn.getAttribute('data-item-id');
           const ds = state.activeDateStr;
-          const willComplete = !isItemDone(ds, itemId);
+          const item = findItemById(ds, itemId);
+          const prog = item ? getItemProgress(ds, item) : { done: isItemDone(ds, itemId) };
+          const willComplete = !prog.done;
           triggerHaptic(12);
           const rowEl = checkBtn.closest('.item-row');
 
           if (willComplete) {
             if (rowEl) rowEl.classList.add('is-completed', 'is-just-toggled');
-            setItemDone(ds, itemId, true);
+            if (item) setWholeItemDone(ds, item, true);
+            else setItemDone(ds, itemId, true);
             state.justToggledId = itemId;
             renderDayTabs();
             renderSummary();
@@ -3442,7 +3661,8 @@
               state.justToggledId = null;
             }, 240);
           } else {
-            setItemDone(ds, itemId, false);
+            if (item) setWholeItemDone(ds, item, false);
+            else setItemDone(ds, itemId, false);
             state.justToggledId = itemId;
             renderDayTabs();
             renderSummary();
@@ -3581,7 +3801,7 @@
 
       dom.btnResetDay.addEventListener('click', function () {
         const ds = state.activeDateStr;
-        if (getDateCompletion(ds).done === 0 && getDateWater(ds) === 0) { showToast('Already fresh'); return; }
+        if (!getDateCompletion(ds).anyDone && getDateWater(ds) === 0) { showToast('Already fresh'); return; }
         openConfirm('Reset ' + formatShortTitleDate(ds) + '?', 'Clears checkmarks and water for this date only.', function () {
           delete state.completedByDate[ds];
           delete state.waterByDate[ds];
